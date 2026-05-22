@@ -1,0 +1,47 @@
+CHECAR PASSAGEM DE TRAFEGO EM UMA PORTA
+
+exec _test host de serviço tcp <HiveManager IP> porta XX
+------------------------------------------------------------------------------------------------------------------------------
+ Isso se juntará automaticamente ao dispositivo com o diretório Active ou com o controlador de domínio. Se você estiver tendo problemas para participar de um Active Directory com suas configurações de servidor AAA, use-o para testar. Como exemplo, se a conta de administração do AD tivesse um nome de usuário de "administrador" e uma senha de "Aerohive1" o comando seria: exec aaa net-join principal nome de usuário admin senha Aerohive1.
+
+exec aaa net-join nome de usuário principal <o nome do usuário de AD ou controle de domínio> senha <adminstradores>
+------------------------------------------------------------------------------------------------------------------------------
+ Redefinir as assinaturas do aplicativo para padrão
+
+Exec avc reset
+------------------------------------------------------------------------------------------------------------------------------
+Para definir a antena para o modo omni ou direcional.
+
+interface <wifiX> tipo de antena de rádio {omni|direcional}
+------------------------------------------------------------------------------------------------------------------------------
+Para definir o endereço IP estático para AP. Por exemplo, se o endereço fosse 10.10.10.60 com uma máscara de sub-rede de /24, o comando seria:
+int mgt0 ip 10.10.10.60/24.
+
+int mgt0 ip XX.XX.XX.XX/XX
+ip route default gateway <address>
+interface mgt0 vlan # - Management VLAN
+interface mgt0 native # - Native VLAN (Untagged)
+dns server-ip <ip>
+ou
+dns server-ip <ip> second
+dns server-ip <ip> third
+show interface mgt0
+------------------------------------------------------------------------------------------------------------------------------
+Apagará todos os valores estáticos de transporte CAPWAP (UDP vs HTTP) e permitirá que o AP volte a usar o UDP como principal, e HTTP como backup, para pedalar entre os dois até que ele possa se conectar.
+
+no capwap client transport port
+
+------------------------------------------------------------------------------------------------------------------------------
+Para confirmar o tamanho do MTU
+
+int mgt0 mtu <xxxx>
+------------------------------------------------------------------------------------------------------------------------------
+DESLIGA O DHCP DA INTERFACE ETHO
+
+no int eth0 dhcp
+
+------------------------------------------------------------------------------------------------------------------------------
+Mostra APs vizinhos, e a força do sinal vindo dos referidos APs. Se AP normal, o Rssi(dBm) deve ser -70 ou inferior. Se a malha, o Rssi (dBm) deve ser baixo 60 com AP que é a outra extremidade da conexão Malha.
+
+show acsp neighbor
+------------------------------------------------------------------------------------------------------------------------------
